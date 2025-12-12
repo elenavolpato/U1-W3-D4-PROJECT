@@ -340,7 +340,7 @@ console.log("Arrays & Oggetti - es.16:", sumAllTheYears());
 const searchByTitle = function (movieName) {
   return movies.find((movie) => movie.Title === movieName);
 };
-console.log("Arrays & Oggetti - es.17,:", searchByTitle("Lord of the Flies"));
+console.log("Arrays & Oggetti - es.17:", searchByTitle("Lord of the Flies"));
 
 /* ESERCIZIO 18
   Scrivi una funzione chiamata "searchAndDivide" che riceve una stringa come parametro e ritorna un oggetto contenente due array: "match" e "unmatch".
@@ -360,7 +360,7 @@ const searchAndDivide = function (str) {
   });
   return moviesStatus;
 };
-console.log("Arrays & Oggetti - es.18,:", searchAndDivide("Avengers"));
+console.log("Arrays & Oggetti - es.18:", searchAndDivide("Avengers"));
 
 /* ESERCIZIO 19
   Scrivi una funzione chiamata "removeIndex" che riceve un numero come parametro e ritorna l'array "movies" fornito privo dell'elemento nella posizione ricevuta come parametro.
@@ -369,7 +369,7 @@ console.log("Arrays & Oggetti - es.18,:", searchAndDivide("Avengers"));
 const removeIndex = function (num) {
   return movies.filter((movie, index) => index !== num);
 };
-console.log("Arrays & Oggetti - es.19,:", removeIndex(0));
+console.log("Arrays & Oggetti - es.19:", removeIndex(0));
 
 // DOM (nota: gli elementi che selezionerai non si trovano realmente nella pagina)
 
@@ -377,29 +377,69 @@ console.log("Arrays & Oggetti - es.19,:", removeIndex(0));
   Scrivi una funzione per selezionare l'elemento dotato di id "container" all'interno della pagina.
 */
 
+const container = document.getElementById("container");
+console.log("DOM - es.20:", container);
+
 /* ESERCIZIO 21
   Scrivi una funzione per selezionare ogni tag <td> all'interno della pagina.
 */
+
+const tdTags = document.getElementsByTagName("td");
+console.log("DOM - es.21:", tdTags);
 
 /* ESERCIZIO 22
   Scrivi una funzione che, tramite un ciclo, stampa in console il testo contenuto in ogni tag <td> all'interno della pagina.
 */
 
+console.log("DOM - es.22");
+const tdTexts = function () {
+  for (let i = 0; i < tdTags.length; i++) {
+    console.log(tdTags[i].innerText);
+  }
+};
+
 /* ESERCIZIO 23
   Scrivi una funzione per aggiungere un background di colore rosso a ogni link all'interno della pagina.
 */
 
+const addRedBg = function () {
+  const links = document.querySelectorAll("a");
+  console.log(links);
+  for (let i = 0; i < links.length; i++) {
+    links[i].style.background = "red";
+  }
+};
+addRedBg();
+
 /* ESERCIZIO 24
   Scrivi una funzione per aggiungere un nuovo elemento alla lista non ordinata con id "myList".
 */
+const myList = document.getElementById("myList");
+const addElementToUl = function () {
+  const li = document.createElement("li");
+  li.innerText = "added element";
+  myList.appendChild(li);
+};
+addElementToUl();
 
 /* ESERCIZIO 25
   Scrivi una funzione per svuotare la lista non ordinata con id "myList".
 */
 
+const removeLiElements = function () {
+  myList.querySelectorAll("li").forEach((li) => li.remove());
+};
+document.getElementById("removeLiElements").addEventListener("click", removeLiElements);
+
 /* ESERCIZIO 26
   Scrivi una funzione per aggiungere ad ogni tag <tr> la classe CSS "test"
 */
+
+const addClassToTag = function (tag) {
+  const selectedTag = document.querySelectorAll(tag);
+  selectedTag.forEach((t) => t.classList.add("test"));
+};
+addClassToTag("tr"); //added style to in html file to test if this worked
 
 // [EXTRA] JS Avanzato
 
