@@ -296,30 +296,80 @@ console.log("Arrays & Oggetti - es.12:", newestMovie());
   Scrivi una funzione chiamata countMovies che ritorna il numero di film contenuti nell'array "movies" fornito.
 */
 
+const countMovies = function () {
+  return movies.length;
+};
+
+console.log("Arrays & Oggetti - es.13:", countMovies());
+
 /* ESERCIZIO 14
   Scrivi una funzione chiamata "onlyTheYears" che crea un array con solamente gli anni di uscita dei film contenuti nell'array "movies" fornito.
 */
+const onlyTheYears = function () {
+  let moviesYears = [];
+  movies.forEach((movie) => {
+    moviesYears.push(movie.Year);
+  });
+  return moviesYears;
+};
+
+console.log("Arrays & Oggetti - es.14:", onlyTheYears());
 
 /* ESERCIZIO 15
   Scrivi una funzione chiamata "onlyInLastMillennium" che ritorna solamente i film prodotto nel millennio scorso contenuti nell'array "movies" fornito.
 */
 
+const onlyInLastMillennium = function () {
+  return movies.filter((movie) => movie.Year > 2000);
+};
+console.log("Arrays & Oggetti - es.15:", onlyInLastMillennium());
+
 /* ESERCIZIO 16
   Scrivi una funzione chiamata "sumAllTheYears" che ritorna la somma di tutti gli anni in cui sono stati prodotti i film contenuti nell'array "movies" fornito.
 */
+const sumAllTheYears = function () {
+  const moviesYears = onlyTheYears();
+  return moviesYears.reduce((sum, movieYear) => +sum + +movieYear, 0);
+};
+console.log("Arrays & Oggetti - es.16:", sumAllTheYears());
 
 /* ESERCIZIO 17
   Scrivi una funzione chiamata "searchByTitle" che riceve una stringa come parametro e ritorna i film nell'array "movies" fornito che la contengono nel titolo.
 */
 
+const searchByTitle = function (movieName) {
+  return movies.find((movie) => movie.Title === movieName);
+};
+console.log("Arrays & Oggetti - es.17,:", searchByTitle("Lord of the Flies"));
+
 /* ESERCIZIO 18
   Scrivi una funzione chiamata "searchAndDivide" che riceve una stringa come parametro e ritorna un oggetto contenente due array: "match" e "unmatch".
   "match" deve includere tutti i film dell'array "movies" fornito che contengono la stringa fornita all'interno del proprio titolo, mentre "unmatch" deve includere tutti i rimanenti.
 */
+const searchAndDivide = function (str) {
+  const moviesStatus = {
+    match: [],
+    unmatch: [],
+  };
+  movies.forEach((movie) => {
+    if (movie.Title.includes(str)) {
+      moviesStatus.match.push(movie);
+    } else {
+      moviesStatus.unmatch.push(movie);
+    }
+  });
+  return moviesStatus;
+};
+console.log("Arrays & Oggetti - es.18,:", searchAndDivide("Avengers"));
 
 /* ESERCIZIO 19
   Scrivi una funzione chiamata "removeIndex" che riceve un numero come parametro e ritorna l'array "movies" fornito privo dell'elemento nella posizione ricevuta come parametro.
 */
+
+const removeIndex = function (num) {
+  return movies.filter((movie, index) => index !== num);
+};
+console.log("Arrays & Oggetti - es.19,:", removeIndex(0));
 
 // DOM (nota: gli elementi che selezionerai non si trovano realmente nella pagina)
 
